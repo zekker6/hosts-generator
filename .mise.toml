@@ -1,3 +1,5 @@
 [tools]
+go = "1.26.11"
 goreleaser = "2.20.6"
 golangci-lint = "2.16.0"
+task = "3.55.0"

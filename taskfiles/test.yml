@@ -1,0 +1,23 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Run unit tests
+    cmds:
+      - go test -race -short ./...
+
+  integration:
+    desc: Run integration tests against the docker-compose environment
+    deps: [integration:prepare]
+    cmds:
+      - go test -tags integration ./tests/integration/
+
+  integration:prepare:
+    cmds:
+      - docker network create tk_web_tests || true
+      - docker-compose -f ./tests/integration/docker-compose.yml -p tk-hosts-tests up -d
+
+  integration:stop:
+    cmds:
+      - docker-compose -f ./tests/integration/docker-compose.yml -p tk-hosts-tests down
+      - docker network rm tk_web_tests

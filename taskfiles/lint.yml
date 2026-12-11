@@ -1,0 +1,21 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Run go vet, gofmt and golangci-lint
+    cmds:
+      - task: vet
+      - task: gofmt
+      - task: golangci
+
+  vet:
+    cmds:
+      - go vet ./...
+
+  gofmt:
+    cmds:
+      - gofmt -l -w -s ./
+
+  golangci:
+    cmds:
+      - golangci-lint run --modules-download-mode readonly --timeout=10m

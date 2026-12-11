@@ -1,0 +1,12 @@
+version: "3"
+
+tasks:
+  build:
+    deps: [":build:linux"]
+    cmds:
+      - docker build -f docker/Dockerfile {{.OUT_DIR}} -t zekker6/traefik-hosts-generator
+
+  push:
+    deps: [build]
+    cmds:
+      - docker push zekker6/traefik-hosts-generator
